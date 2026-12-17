@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-oat: #F8F4EE;
+  --color-cream: #FDFBF7;
+  --color-linen: #F1EAE0;
+  --color-sand: #E5DBC9;
+  --color-espresso: #231B17;
+  --color-umber: #564840;
+  --color-taupe: #73635A;
+}
+
+:root {
+  --surface-page: #F8F4EE;
+  --surface-card: #FDFBF7;
+  --surface-subtle: #F1EAE0;
+  --border-soft: rgba(35, 27, 23, 0.11);
+  --border-strong: rgba(35, 27, 23, 0.22);
+  --ink-primary: #231B17;
+  --ink-secondary: #564840;
+  --ink-muted: #6F6057;
+
+  /* Dynamic Polish Swatch Accent Variables (WCAG-checked dark accents & soft washes) */
+  --accent-solid: #9A7442;
+  --accent-deep: #7B5A30;
+  --accent-soft: #EFE4D2;
+  --accent-glow: rgba(184, 147, 98, 0.24);
+  --accent-swatch: #C4A273;
+}
+
+:root[data-swatch="champagne"] {
+  --accent-solid: #96703D;
+  --accent-deep: #735329;
+  --accent-soft: #EFE4D2;
+  --accent-glow: rgba(184, 147, 98, 0.24);
+  --accent-swatch: #C6A372;
+}
+
+:root[data-swatch="cherry"] {
+  --accent-solid: #7A2B33;
+  --accent-deep: #5C1D24;
+  --accent-soft: #F3E0E2;
+  --accent-glow: rgba(122, 43, 51, 0.18);
+  --accent-swatch: #8C333C;
+}
+
+:root[data-swatch="matcha"] {
+  --accent-solid: #475E49;
+  --accent-deep: #344836;
+  --accent-soft: #E5ECE5;
+  --accent-glow: rgba(71, 94, 73, 0.2);
+  --accent-swatch: #678069;
+}
+
+:root[data-swatch="rosewood"] {
+  --accent-solid: #8D4B4E;
+  --accent-deep: #6C3538;
+  --accent-soft: #F3E4E5;
+  --accent-glow: rgba(141, 75, 78, 0.2);
+  --accent-swatch: #B57477;
+}
+
+:root[data-swatch="espresso"] {
+  --accent-solid: #231B17;
+  --accent-deep: #140F0D;
+  --accent-soft: #EAE3DB;
+  --accent-glow: rgba(35, 27, 23, 0.15);
+  --accent-swatch: #3D302A;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  transition: background-color 350ms ease;
+}
+
+/* Tactile subtle editorial grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(rgba(35, 27, 23, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.accent-bg {
+  background-color: var(--accent-solid);
+  transition: background-color 300ms ease, transform 200ms ease;
+}
+
+.accent-bg:hover {
+  background-color: var(--accent-deep);
+}
+
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+  transition: background-color 300ms ease;
+}
+
+.accent-text {
+  color: var(--accent-solid);
+  transition: color 300ms ease;
+}
+
+.accent-border {
+  border-color: var(--accent-solid);
+  transition: border-color 300ms ease;
+}
+
+/* Scrollbar polish for horizontal trays */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

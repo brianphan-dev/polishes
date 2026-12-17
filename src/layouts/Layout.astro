@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { FAQS, SALON_INFO, SERVICES } from '../data/salonData';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Polishes Nail & Spa — Modern Nail Studio in Greenleigh, Middle River MD',
+  description = 'Warm editorial nail studio & botanical spa in Greenleigh at Crossroads (Middle River, MD). Structured BIAB, Aprés Gel-X, Russian manicures, MMA-free acrylics, herbal pedicures, hospital-grade autoclave sterilization, and transparent neighborhood pricing.',
+} = Astro.props;
+
+const SITE_URL = 'https://polishesnailspa.com';
+
+const nailSalonSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NailSalon',
+  name: SALON_INFO.name,
+  url: SITE_URL,
+  description,
+  telephone: '+1-410-344-1116',
+  priceRange: '$$',
+  image: `${SITE_URL}/images/studio-interior.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SALON_INFO.addressLine1,
+    addressLocality: 'Middle River',
+    addressRegion: 'MD',
+    postalCode: '21220',
+    addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 39.3545,
+    longitude: -76.4158,
+  },
+  openingHoursSpecification: SALON_INFO.hours
+    .filter((h) => h.schemaDays.length > 0)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.schemaDays,
+      opens: h.opens,
+      closes: h.closes,
+    })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Nail & Spa Services',
+    itemListElement: SERVICES.filter((s) => s.category !== 'addons').map((service) => ({
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      price: service.price,
+      itemOffered: {
+        '@type': 'Service',
+        name: service.name,
+        description: service.description,
+      },
+    })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en" data-swatch="champagne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F8F4EE" />
+    <link rel="canonical" href={`${SITE_URL}/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SALON_INFO.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${SITE_URL}/`} />
+    <meta property="og:image" content={`${SITE_URL}/images/hero-hands.jpg`} />
+    <meta property="og:image:alt" content="Polishes Nail & Spa — Warm Editorial Nail Artistry in Greenleigh, Middle River MD" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_URL}/images/hero-hands.jpg`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+
+    <!-- LocalBusiness (NailSalon) & FAQPage Structured Data (intentionally omits self-serving AggregateRating per Google guidelines) -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(nailSalonSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </head>
+  <body class="editorial-grain selection:bg-[#EFE4D2] selection:text-[#231B17]">
+    <slot />
+  </body>
+</html>
